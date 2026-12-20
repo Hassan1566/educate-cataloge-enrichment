@@ -2,8 +2,6 @@ import io
 import os
 import pandas as pd
 import streamlit as st
-from dotenv import load_dotenv
-from pipeline import enrich_course_row, get_groq_client
 
 try:
     from dotenv import load_dotenv
@@ -11,31 +9,23 @@ try:
 except ImportError:
     pass
 
+from pipeline import enrich_course_row, get_groq_client
+
 st.set_page_config(
     page_title="EdTech Catalog Enrichment Workflow",
     page_icon="📚",
     layout="wide",
+    initial_sidebar_state="collapsed",
 )
+
+# Load GROQ_API_KEY from Streamlit Secrets or environment without showing a sidebar form
+if "GROQ_API_KEY" not in os.environ and "GROQ_API_KEY" in st.secrets:
+    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+
+confidence_cutoff = 0.85
 
 st.title("📚 EdTech Catalog Enrichment Workflow")
 st.caption("Groq-powered attribute extraction, grounded summaries, Urdu localization & syllabus/quiz conflict flagging.")
-
-# Sidebar configuration
-with st.sidebar:
-    st.header("Configuration")
-    api_key_input = st.text_input(
-        "Groq API Key",
-        value=os.getenv("GROQ_API_KEY", ""),
-        type="password",
-        help="Loaded from .env / Streamlit Secrets by default.",
-    )
-    if api_key_input:
-        os.environ["GROQ_API_KEY"] = api_key_input
-
-    confidence_cutoff = st.slider("Auto-Approve Confidence Threshold", 0.50, 0.99, 0.85, 0.01)
-    st.divider()
-    st.markdown("**Model:** `openai/gpt-oss-20b` (strict JSON)")
-    st.markdown("**Engine:** `pandas` + `pyarrow`")
 
 # Upload or use sample data
 uploaded_file = st.file_uploader("Upload raw course catalog CSV", type=["csv"])
