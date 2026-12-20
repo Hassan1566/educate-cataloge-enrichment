@@ -1,0 +1,5 @@
+course_id,raw_title,raw_difficulty,credit_hours,syllabus_text,quiz_sample
+CS101,Intro to Python,Beginner,3,"Covers variables, loops, functions, and basic file I/O in Python 3. No prior coding required. Estimated 36 hours.","Q1: Write a for-loop to print numbers 1 to 10. Q2: Define a function that returns the sum of two numbers."
+CS405,Async Python & Concurrency,Beginner,3,"Deep dive into asyncio event loops, coroutines, multiprocessing, and distributed task queues. Requires CS201 Data Structures.","Q1: Explain the difference between GIL-bound threads and async coroutines. Q2: What is 2 + 2 in Python?"
+MTH202,Linear Algebra Essentials,,4,"Vectors, matrices, eigenvalues, linear transformations, and applications in machine learning. Prior knowledge of basic calculus recommended.","Q1: Compute the determinant of a 2x2 matrix. Q2: Find the eigenvalues of [[2,0],[0,3]]."
+NET110,IPv4 Subnetting Lab,Intermediate,2,"","",""
