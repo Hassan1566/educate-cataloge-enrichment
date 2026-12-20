@@ -5,7 +5,11 @@ import streamlit as st
 from dotenv import load_dotenv
 from pipeline import enrich_course_row, get_groq_client
 
-load_dotenv()
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 st.set_page_config(
     page_title="EdTech Catalog Enrichment Workflow",
